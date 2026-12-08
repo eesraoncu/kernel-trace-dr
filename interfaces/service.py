@@ -147,5 +147,25 @@ def timeline(path: str | Path, max_threads: int = 12) -> dict:
     }
 
 
+def events(path: str | Path, ids: list[int]) -> list[dict]:
+    """Time and a short description of the given event numbers (for citations in the UI)."""
+    loaded = load(path)
+    names = {k: t.label for k, t in loaded.model.threads.items()}
+    out = []
+    for i in ids[:200]:
+        e = loaded.events.get(i)
+        if e is None:
+            continue
+        key = (e.int_field("pid"), e.int_field("tid"))
+        marker = next((m for m in loaded.model.markers if m.event_index == i), None)
+        if marker and marker.thread_key:
+            key = marker.thread_key
+        text = e.fields.get("str") or e.fields.get("STR") or " ".join(
+            f"{k}:{v}" for k, v in e.fields.items() if not k.startswith("d") or k == "data")
+        out.append({"index": i, "ts_ns": e.ts_ns, "class": e.cls, "name": e.name,
+                    "thread": names.get(key), "text": text[:160]})
+    return out
+
+
 def dumps(obj) -> str:
     return json.dumps(obj, indent=2, ensure_ascii=False)
