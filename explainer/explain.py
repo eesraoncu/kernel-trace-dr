@@ -21,6 +21,11 @@ QUANTITY_RE = re.compile(
 UNIT = {"ms": "ms", "millisecond": "ms", "us": "us", "µs": "us", "microsecond": "us",
         "ns": "ns", "nanosecond": "ns", "s": "s", "sec": "s", "second": "s",
         "%": "%", "percent": "%"}
+# "(event refs: #14, #17)" or "[#14]" inside a claim: the citation is already in event_refs.
+INLINE_REFS_RE = re.compile(
+    r"\s*[\(\[]\s*(?:(?:event\s*refs?|events?|refs?)\s*:?\s*#?|#)\d+(?:\s*(?:,|and)\s*#?\d+)*\s*[\)\]]",
+    re.I,
+)
 FOREIGN_SCRIPT_RE = re.compile(r"[\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 
 
@@ -111,7 +116,7 @@ def validate_claims(claims: list[dict], allowed_refs: set[int], known_numbers: s
     """
     accepted, rejected = [], []
     for claim in claims:
-        text = str(claim.get("text", "")).strip()
+        text = INLINE_REFS_RE.sub("", str(claim.get("text", ""))).strip()
         refs = [r for r in claim.get("event_refs", []) if isinstance(r, int)]
         if not text:
             continue

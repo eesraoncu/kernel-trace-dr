@@ -49,6 +49,15 @@ class ValidateClaimsTest(unittest.TestCase):
         self.assertEqual(accepted[0]["unverified_numbers"], ["77"])
 
 
+    def test_strips_inline_citations(self):
+        accepted, _ = validate_claims(
+            [{"text": "high_control waited 35.00 ms (event refs: #17, #29).", "event_refs": [17, 29]},
+             {"text": "mid_compute ran [#21] (86%)", "event_refs": [21]}],
+            allowed_refs={17, 21, 29},
+        )
+        self.assertEqual(accepted[0]["text"], "high_control waited 35.00 ms.")
+        self.assertEqual(accepted[1]["text"], "mid_compute ran (86%)")
+
     def test_rejects_invented_durations(self):
         accepted, rejected = validate_claims(
             [
