@@ -13,13 +13,16 @@ BINS = $(foreach s,$(SCENARIOS),$(OUT)/$(s)_bug $(OUT)/$(s)_fixed)
 
 all: $(BINS)
 
+# GNU make replaces only the first % in a prerequisite; expand the stem ($*) twice instead.
+.SECONDEXPANSION:
+
 $(OUT):
 	mkdir -p $(OUT)
 
-$(OUT)/%_bug: %/%.c common/ktd_common.h | $(OUT)
+$(OUT)/%_bug: $$*/$$*.c common/ktd_common.h | $(OUT)
 	$(CC) $(CFLAGS) -o $@ $<
 
-$(OUT)/%_fixed: %/%.c common/ktd_common.h | $(OUT)
+$(OUT)/%_fixed: $$*/$$*.c common/ktd_common.h | $(OUT)
 	$(CC) $(CFLAGS) -DKTD_FIXED -o $@ $<
 
 clean:
