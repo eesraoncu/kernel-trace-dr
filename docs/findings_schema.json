@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kernel Trace Doctor findings",
+  "description": "Output of detectors/ and input of explainer/, verify/ and interfaces/. Produced by: python -m detectors <trace> --out findings.json",
+  "type": "object",
+  "required": ["trace_file", "summary", "findings"],
+  "properties": {
+    "trace_file": {"type": "string"},
+    "summary": {
+      "type": "object",
+      "required": ["events", "duration_ns", "threads", "markers", "kernel_thread_states"],
+      "properties": {
+        "events": {"type": "integer"},
+        "duration_ns": {"type": "integer"},
+        "threads": {"type": "integer"},
+        "markers": {"type": "integer", "description": "KTD|... user events found"},
+        "kernel_thread_states": {"type": "boolean", "description": "false = trace had no THREAD-class events; results rely on markers only"},
+        "scenario": {"type": ["object", "null"], "description": "Bug Zoo scenario name and variant, when present"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "severity", "title", "time_range_ns", "threads", "event_refs", "evidence", "suggested_fix", "metrics"],
+        "properties": {
+          "id": {"type": "string", "description": "F1, F2, ... sorted by severity then time"},
+          "type": {"enum": ["priority_inversion", "deadline_miss", "ipc_chain"]},
+          "severity": {"enum": ["high", "medium", "low"]},
+          "title": {"type": "string", "description": "One-line summary in plain English"},
+          "time_range_ns": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2, "description": "Worst occurrence, ns since the first event"},
+          "threads": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["pid", "tid", "name", "priority"],
+              "properties": {
+                "pid": {"type": "integer"},
+                "tid": {"type": "integer"},
+                "name": {"type": "string"},
+                "priority": {"type": ["integer", "null"]}
+              }
+            }
+          },
+          "event_refs": {"type": "array", "items": {"type": "integer"}, "description": "Event indices backing the finding. The explainer must cite these and may not make claims without them."},
+          "evidence": {"type": "array", "items": {"type": "string"}, "description": "Facts measured from the trace"},
+          "suggested_fix": {"type": "string"},
+          "metrics": {"type": "object", "description": "Type-specific numbers, e.g. occurrences, worst_wait_ns, misses, segments_ns"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,302 @@
+TRACEPRINTER version 1.02
+ -- HEADER FILE INFORMATION -- 
+       TRACE_FILE_NAME:: ipc_chain_fixed.kev
+  TRACE_CYCLES_PER_SEC:: 1000000000
+         TRACE_CPU_NUM:: 1
+         TRACE_SYSNAME:: QNX
+ -- KERNEL EVENTS -- 
+t:0x00000000 CPU:00 CONTROL :TIME msb:0x00000000 lsb(offset):0x00000000
+t:0x00000000 CPU:00 PROCESS :PROCCREATE_NAME
+                      ppid:1
+                       pid:4100
+                      name:ipc_chain
+t:0x00000000 CPU:00 USREVENT:EVENT:100, str:"KTD|scenario|name=ipc_chain|variant=fixed|pid=4100|tid=1"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:2
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=server_b_storage|prio=15|pid=4100|tid=2"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:3
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=server_a_config|prio=15|pid=4100|tid=3"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:4
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=client_ui|prio=20|pid=4100|tid=4"
+t:0x000007d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x000007d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x000007d0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x00989680 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0098aa08 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=0|budget_us=2000|pid=4100|tid=4"
+t:0x0098bd90 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0098d118 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0098d118 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0098e4a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=0|server=A|pid=4100|tid=3"
+t:0x009932c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=0|server=B|pid=4100|tid=3"
+t:0x009980e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x00999468 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0099a7f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=0|pid=4100|tid=4"
+t:0x0099cf00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0099e288 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x01312d00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x01314088 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=1|budget_us=2000|pid=4100|tid=4"
+t:0x01315410 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x01316798 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x01316798 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x01317b20 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=1|server=A|pid=4100|tid=3"
+t:0x0131c940 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=1|server=B|pid=4100|tid=3"
+t:0x01321760 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x01322ae8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x01323e70 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=1|pid=4100|tid=4"
+t:0x01326580 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x01327908 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0141bb48 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=0|server=B|pid=4100|tid=2"
+t:0x0141ced0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x01c9c380 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x01c9d708 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=2|budget_us=2000|pid=4100|tid=4"
+t:0x01c9ea90 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x01c9fe18 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x01c9fe18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x01ca11a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=2|server=A|pid=4100|tid=3"
+t:0x01ca5fc0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=2|server=B|pid=4100|tid=3"
+t:0x01caade0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x01cac168 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x01cad4f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=2|pid=4100|tid=4"
+t:0x01cafc00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x01cb0f88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x01da51c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=1|server=B|pid=4100|tid=2"
+t:0x01da6550 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x02625a00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x02626d88 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=3|budget_us=2000|pid=4100|tid=4"
+t:0x02628110 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x02629498 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x02629498 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0262a820 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=3|server=A|pid=4100|tid=3"
+t:0x0262f640 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=3|server=B|pid=4100|tid=3"
+t:0x02634460 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x026357e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x02636b70 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=3|pid=4100|tid=4"
+t:0x02639280 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0263a608 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0272e848 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=2|server=B|pid=4100|tid=2"
+t:0x0272fbd0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x02faf080 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x02fb0408 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=4|budget_us=2000|pid=4100|tid=4"
+t:0x02fb1790 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x02fb2b18 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x02fb2b18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x02fb3ea0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=4|server=A|pid=4100|tid=3"
+t:0x02fb8cc0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=4|server=B|pid=4100|tid=3"
+t:0x02fbdae0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x02fbee68 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x02fc01f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=4|pid=4100|tid=4"
+t:0x02fc2900 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x02fc3c88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x030b7ec8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=3|server=B|pid=4100|tid=2"
+t:0x030b9250 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x03938700 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x03939a88 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=5|budget_us=2000|pid=4100|tid=4"
+t:0x0393ae10 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0393c198 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0393c198 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0393d520 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=5|server=A|pid=4100|tid=3"
+t:0x03942340 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=5|server=B|pid=4100|tid=3"
+t:0x03947160 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x039484e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x03949870 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=5|pid=4100|tid=4"
+t:0x0394bf80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0394d308 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x03a41548 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=4|server=B|pid=4100|tid=2"
+t:0x03a428d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x042c1d80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x042c3108 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=6|budget_us=2000|pid=4100|tid=4"
+t:0x042c4490 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x042c5818 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x042c5818 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x042c6ba0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=6|server=A|pid=4100|tid=3"
+t:0x042cb9c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=6|server=B|pid=4100|tid=3"
+t:0x042d07e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x042d1b68 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x042d2ef0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=6|pid=4100|tid=4"
+t:0x042d5600 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x042d6988 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x043cabc8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=5|server=B|pid=4100|tid=2"
+t:0x043cbf50 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x04c4b400 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x04c4c788 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=7|budget_us=2000|pid=4100|tid=4"
+t:0x04c4db10 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x04c4ee98 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x04c4ee98 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x04c50220 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=7|server=A|pid=4100|tid=3"
+t:0x04c55040 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=7|server=B|pid=4100|tid=3"
+t:0x04c59e60 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x04c5b1e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x04c5c570 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=7|pid=4100|tid=4"
+t:0x04c5ec80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x04c60008 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x04d54248 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=6|server=B|pid=4100|tid=2"
+t:0x04d555d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x055d4a80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x055d5e08 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=8|budget_us=2000|pid=4100|tid=4"
+t:0x055d7190 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x055d8518 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x055d8518 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x055d98a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=8|server=A|pid=4100|tid=3"
+t:0x055de6c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=8|server=B|pid=4100|tid=3"
+t:0x055e34e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x055e4868 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x055e5bf0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=8|pid=4100|tid=4"
+t:0x055e8300 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x055e9688 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x056dd8c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=7|server=B|pid=4100|tid=2"
+t:0x056dec50 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x05f5e100 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x05f5f488 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=9|budget_us=2000|pid=4100|tid=4"
+t:0x05f60810 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x05f61b98 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x05f61b98 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x05f62f20 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=9|server=A|pid=4100|tid=3"
+t:0x05f67d40 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=9|server=B|pid=4100|tid=3"
+t:0x05f6cb60 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x05f6dee8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x05f6f270 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=9|pid=4100|tid=4"
+t:0x05f71980 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x05f72d08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x06066f48 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=8|server=B|pid=4100|tid=2"
+t:0x060682d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x068e7780 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x068e8b08 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=10|budget_us=2000|pid=4100|tid=4"
+t:0x068e9e90 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x068eb218 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x068eb218 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x068ec5a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=10|server=A|pid=4100|tid=3"
+t:0x068f13c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=10|server=B|pid=4100|tid=3"
+t:0x068f61e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x068f7568 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x068f88f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=10|pid=4100|tid=4"
+t:0x068fb000 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x068fc388 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x069f05c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=9|server=B|pid=4100|tid=2"
+t:0x069f1950 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x07270e00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x07272188 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=11|budget_us=2000|pid=4100|tid=4"
+t:0x07273510 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x07274898 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x07274898 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x07275c20 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=11|server=A|pid=4100|tid=3"
+t:0x0727aa40 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=11|server=B|pid=4100|tid=3"
+t:0x0727f860 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x07280be8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x07281f70 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=11|pid=4100|tid=4"
+t:0x07284680 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x07285a08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x07379c48 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=10|server=B|pid=4100|tid=2"
+t:0x0737afd0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x07bfa480 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x07bfb808 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=12|budget_us=2000|pid=4100|tid=4"
+t:0x07bfcb90 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x07bfdf18 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x07bfdf18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x07bff2a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=12|server=A|pid=4100|tid=3"
+t:0x07c040c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=12|server=B|pid=4100|tid=3"
+t:0x07c08ee0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x07c0a268 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x07c0b5f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=12|pid=4100|tid=4"
+t:0x07c0dd00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x07c0f088 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x07d032c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=11|server=B|pid=4100|tid=2"
+t:0x07d04650 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x08583b00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x08584e88 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=13|budget_us=2000|pid=4100|tid=4"
+t:0x08586210 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x08587598 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x08587598 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x08588920 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=13|server=A|pid=4100|tid=3"
+t:0x0858d740 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=13|server=B|pid=4100|tid=3"
+t:0x08592560 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x085938e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x08594c70 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=13|pid=4100|tid=4"
+t:0x08597380 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x08598708 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0868c948 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=12|server=B|pid=4100|tid=2"
+t:0x0868dcd0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x08f0d180 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x08f0e508 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=14|budget_us=2000|pid=4100|tid=4"
+t:0x08f0f890 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x08f10c18 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x08f10c18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x08f11fa0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=14|server=A|pid=4100|tid=3"
+t:0x08f16dc0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=14|server=B|pid=4100|tid=3"
+t:0x08f1bbe0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x08f1cf68 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x08f1e2f0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=14|pid=4100|tid=4"
+t:0x08f20a00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x08f21d88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x09015fc8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=13|server=B|pid=4100|tid=2"
+t:0x09017350 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x09896800 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x09897b88 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=15|budget_us=2000|pid=4100|tid=4"
+t:0x09898f10 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0989a298 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0989a298 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0989b620 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=15|server=A|pid=4100|tid=3"
+t:0x098a0440 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=15|server=B|pid=4100|tid=3"
+t:0x098a5260 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x098a65e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x098a7970 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=15|pid=4100|tid=4"
+t:0x098aa080 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x098ab408 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0999f648 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=14|server=B|pid=4100|tid=2"
+t:0x099a09d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x0a21fe80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0a221208 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=16|budget_us=2000|pid=4100|tid=4"
+t:0x0a222590 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0a223918 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0a223918 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0a224ca0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=16|server=A|pid=4100|tid=3"
+t:0x0a229ac0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=16|server=B|pid=4100|tid=3"
+t:0x0a22e8e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x0a22fc68 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0a230ff0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=16|pid=4100|tid=4"
+t:0x0a233700 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0a234a88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0a328cc8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=15|server=B|pid=4100|tid=2"
+t:0x0a32a050 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x0aba9500 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0abaa888 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=17|budget_us=2000|pid=4100|tid=4"
+t:0x0ababc10 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0abacf98 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0abacf98 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0abae320 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=17|server=A|pid=4100|tid=3"
+t:0x0abb3140 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=17|server=B|pid=4100|tid=3"
+t:0x0abb7f60 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x0abb92e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0abba670 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=17|pid=4100|tid=4"
+t:0x0abbcd80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0abbe108 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0acb2348 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=16|server=B|pid=4100|tid=2"
+t:0x0acb36d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x0b532b80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0b533f08 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=18|budget_us=2000|pid=4100|tid=4"
+t:0x0b535290 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0b536618 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0b536618 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0b5379a0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=18|server=A|pid=4100|tid=3"
+t:0x0b53c7c0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=18|server=B|pid=4100|tid=3"
+t:0x0b5415e0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x0b542968 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0b543cf0 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=18|pid=4100|tid=4"
+t:0x0b546400 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0b547788 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0b63b9c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=17|server=B|pid=4100|tid=2"
+t:0x0b63cd50 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x0bebc200 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0bebd588 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_begin|req=19|budget_us=2000|pid=4100|tid=4"
+t:0x0bebe910 CPU:00 THREAD  :THSEND       pid:4100 tid:4 priority:20 policy:1
+t:0x0bebfc98 CPU:00 THREAD  :THREPLY      pid:4100 tid:4 priority:20 policy:1
+t:0x0bebfc98 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:15 policy:1
+t:0x0bec1020 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_hop|req=19|server=A|pid=4100|tid=3"
+t:0x0bec5e40 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_begin|req=19|server=B|pid=4100|tid=3"
+t:0x0becac60 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:3 priority:15 policy:1
+t:0x0becbfe8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:20 policy:1
+t:0x0becd370 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_end|req=19|pid=4100|tid=4"
+t:0x0becfa80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:20 policy:1
+t:0x0bed0e08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:15 policy:1
+t:0x0bfc5048 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=18|server=B|pid=4100|tid=2"
+t:0x0bfc63d0 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1
+t:0x0c94e6c8 CPU:00 USREVENT:EVENT:100, str:"KTD|ipc_work_end|req=19|server=B|pid=4100|tid=2"
+t:0x0c94fa50 CPU:00 THREAD  :THRECEIVE    pid:4100 tid:2 priority:15 policy:1

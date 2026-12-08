@@ -1,0 +1,68 @@
+{
+  "trace_file": "priority_inversion_bug.txt",
+  "summary": {
+    "events": 122,
+    "duration_ns": 246280000,
+    "threads": 3,
+    "markers": 44,
+    "kernel_thread_states": true,
+    "scenario": {
+      "name": "priority_inversion",
+      "variant": "bug"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "priority_inversion",
+      "severity": "high",
+      "title": "high_control (prio 30) blocked on 'A' held by low_logger (prio 10) while mid_compute (prio 20) ran",
+      "time_range_ns": [
+        11010000,
+        46010000
+      ],
+      "threads": [
+        {
+          "pid": 4100,
+          "tid": 4,
+          "name": "high_control",
+          "priority": 30
+        },
+        {
+          "pid": 4100,
+          "tid": 2,
+          "name": "low_logger",
+          "priority": 10
+        },
+        {
+          "pid": 4100,
+          "tid": 3,
+          "name": "mid_compute",
+          "priority": 20
+        }
+      ],
+      "event_refs": [
+        14,
+        17,
+        21,
+        22,
+        23,
+        26,
+        29
+      ],
+      "evidence": [
+        "high_control started waiting for 'A' at t=11.01 ms and got it at t=46.01 ms (35.00 ms).",
+        "low_logger held 'A' but ran only 4.97 ms of that wait.",
+        "mid_compute does not use 'A' yet ran 30.01 ms (86% of the wait), preempting the holder.",
+        "Happened 5 time(s) in this trace."
+      ],
+      "suggested_fix": "Protect the shared resource with a pthread mutex that uses priority inheritance (PTHREAD_PRIO_INHERIT, the QNX default for mutexes) instead of a semaphore, or give the holder a priority ceiling. Then the low-priority holder is boosted and the middle thread can no longer preempt it while the high-priority thread waits.",
+      "metrics": {
+        "occurrences": 5,
+        "worst_wait_ns": 35000000,
+        "total_wait_ns": 175000000,
+        "resource": "A"
+      }
+    }
+  ]
+}

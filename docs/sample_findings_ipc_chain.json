@@ -1,0 +1,78 @@
+{
+  "trace_file": "ipc_chain_bug.txt",
+  "summary": {
+    "events": 372,
+    "duration_ns": 212085000,
+    "threads": 3,
+    "markers": 124,
+    "kernel_thread_states": true,
+    "scenario": {
+      "name": "ipc_chain",
+      "variant": "bug"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "ipc_chain",
+      "severity": "high",
+      "title": "client_ui waits 12.07 ms on A -> B (budget 2.00 ms)",
+      "time_range_ns": [
+        10005000,
+        22075000
+      ],
+      "threads": [
+        {
+          "pid": 4100,
+          "tid": 4,
+          "name": "client_ui",
+          "priority": 20
+        },
+        {
+          "pid": 4100,
+          "tid": 3,
+          "name": "server_a_config",
+          "priority": 15
+        },
+        {
+          "pid": 4100,
+          "tid": 2,
+          "name": "server_b_storage",
+          "priority": 15
+        }
+      ],
+      "event_refs": [
+        13,
+        17,
+        21,
+        22,
+        34,
+        39
+      ],
+      "evidence": [
+        "client_ui sends request 0 through client -> A -> B and must get an answer in 2.00 ms.",
+        "20 of 20 requests exceeded the budget; worst was request 0: 12.07 ms (t=10.01 ms to t=22.07 ms).",
+        "client_ui was SEND/REPLY-blocked for 12.05 ms of it.",
+        "Largest share: server B starts work -> server B finishes work took 12.00 ms."
+      ],
+      "suggested_fix": "Take the slow server off the client's critical path: answer from a cache and refresh it asynchronously (MsgSendPulse to the slow server instead of a blocking MsgSend), or split the slow work so the server can reply first.",
+      "metrics": {
+        "requests": 20,
+        "violations": 20,
+        "worst_latency_ns": 12070000,
+        "budget_ns": 2000000,
+        "chain": [
+          "A",
+          "B"
+        ],
+        "segments_ns": {
+          "client sends -> server A receives": 15000,
+          "server A receives -> server B receives": 20000,
+          "server B receives -> server B starts work": 5000,
+          "server B starts work -> server B finishes work": 12000000,
+          "server B finishes work -> client gets reply": 30000
+        }
+      }
+    }
+  ]
+}

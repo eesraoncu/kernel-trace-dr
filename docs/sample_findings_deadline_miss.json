@@ -1,0 +1,59 @@
+{
+  "trace_file": "deadline_miss_bug.txt",
+  "summary": {
+    "events": 340,
+    "duration_ns": 306000000,
+    "threads": 2,
+    "markers": 136,
+    "kernel_thread_states": true,
+    "scenario": {
+      "name": "deadline_miss",
+      "variant": "bug"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "type": "deadline_miss",
+      "severity": "high",
+      "title": "control_loop missed its 5.00 ms deadline 6 time(s); telemetry_logger took the CPU",
+      "time_range_ns": [
+        15000000,
+        21000000
+      ],
+      "threads": [
+        {
+          "pid": 4100,
+          "tid": 2,
+          "name": "control_loop",
+          "priority": 20
+        },
+        {
+          "pid": 4100,
+          "tid": 3,
+          "name": "telemetry_logger",
+          "priority": 25
+        }
+      ],
+      "event_refs": [
+        16,
+        22,
+        23
+      ],
+      "evidence": [
+        "control_loop has a 5.00 ms period and a 5.00 ms deadline.",
+        "6 of 60 cycles finished late (cycles 1, 11, 21, 31, 41, 51).",
+        "Worst: cycle 1 was released at t=15.00 ms, started at t=20.00 ms and finished 6.00 ms after release.",
+        "In that window telemetry_logger (prio 25) ran 5.00 ms while control_loop (prio 20) was waiting."
+      ],
+      "suggested_fix": "Give the periodic thread a higher priority than every thread that can delay it (rate-monotonic order: the shorter the period, the higher the priority), or move the interfering work to a lower priority / another core.",
+      "metrics": {
+        "cycles": 60,
+        "misses": 6,
+        "worst_response_ns": 6000000,
+        "deadline_ns": 5000000,
+        "period_ns": 5000000
+      }
+    }
+  ]
+}

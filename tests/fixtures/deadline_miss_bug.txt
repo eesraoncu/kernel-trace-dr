@@ -1,0 +1,350 @@
+TRACEPRINTER version 1.02
+ -- HEADER FILE INFORMATION -- 
+       TRACE_FILE_NAME:: deadline_miss_bug.kev
+  TRACE_CYCLES_PER_SEC:: 1000000000
+         TRACE_CPU_NUM:: 1
+         TRACE_SYSNAME:: QNX
+ -- KERNEL EVENTS -- 
+t:0x00000000 CPU:00 CONTROL :TIME msb:0x00000000 lsb(offset):0x00000000
+t:0x00000000 CPU:00 PROCESS :PROCCREATE_NAME
+                      ppid:1
+                       pid:4100
+                      name:deadline_miss
+t:0x00000000 CPU:00 USREVENT:EVENT:100, str:"KTD|scenario|name=deadline_miss|variant=bug|pid=4100|tid=1"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:2
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=control_loop|prio=20|pid=4100|tid=2"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:3
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=telemetry_logger|prio=25|pid=4100|tid=3"
+t:0x000007d0 CPU:00 USREVENT:EVENT:100, str:"KTD|period|name=control_loop|period_us=5000|deadline_us=5000|pid=4100|tid=2"
+t:0x00000bb8 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x00000bb8 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x00989680 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x00989680 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x00989680 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=0|pid=4100|tid=2"
+t:0x00a7d8c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=0|pid=4100|tid=2"
+t:0x00a7d8c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x00b71b00 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x00b71b00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x00b71b00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x00e4e1c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x01312d00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x01312d00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x01312d00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x01312d00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=1|pid=4100|tid=2"
+t:0x01406f40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=1|pid=4100|tid=2"
+t:0x01406f40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x01406f40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x01406f40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x01406f40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=2|pid=4100|tid=2"
+t:0x014fb180 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=2|pid=4100|tid=2"
+t:0x014fb180 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x017d7840 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x017d7840 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x017d7840 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=3|pid=4100|tid=2"
+t:0x018cba80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=3|pid=4100|tid=2"
+t:0x018cba80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x01c9c380 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x01c9c380 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x01c9c380 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=4|pid=4100|tid=2"
+t:0x01d905c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=4|pid=4100|tid=2"
+t:0x01d905c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x02160ec0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x02160ec0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x02160ec0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=5|pid=4100|tid=2"
+t:0x02255100 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=5|pid=4100|tid=2"
+t:0x02255100 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x02625a00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x02625a00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x02625a00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=6|pid=4100|tid=2"
+t:0x02719c40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=6|pid=4100|tid=2"
+t:0x02719c40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x02aea540 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x02aea540 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x02aea540 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=7|pid=4100|tid=2"
+t:0x02bde780 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=7|pid=4100|tid=2"
+t:0x02bde780 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x02faf080 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x02faf080 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x02faf080 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=8|pid=4100|tid=2"
+t:0x030a32c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=8|pid=4100|tid=2"
+t:0x030a32c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x03473bc0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x03473bc0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x03473bc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=9|pid=4100|tid=2"
+t:0x03567e00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=9|pid=4100|tid=2"
+t:0x03567e00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x03938700 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x03938700 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x03938700 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=10|pid=4100|tid=2"
+t:0x03a2c940 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=10|pid=4100|tid=2"
+t:0x03a2c940 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x03b20b80 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x03b20b80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x03b20b80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x03dfd240 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x042c1d80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x042c1d80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x042c1d80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x042c1d80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=11|pid=4100|tid=2"
+t:0x043b5fc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=11|pid=4100|tid=2"
+t:0x043b5fc0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x043b5fc0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x043b5fc0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x043b5fc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=12|pid=4100|tid=2"
+t:0x044aa200 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=12|pid=4100|tid=2"
+t:0x044aa200 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x047868c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x047868c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x047868c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=13|pid=4100|tid=2"
+t:0x0487ab00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=13|pid=4100|tid=2"
+t:0x0487ab00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x04c4b400 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x04c4b400 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x04c4b400 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=14|pid=4100|tid=2"
+t:0x04d3f640 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=14|pid=4100|tid=2"
+t:0x04d3f640 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0510ff40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0510ff40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0510ff40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=15|pid=4100|tid=2"
+t:0x05204180 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=15|pid=4100|tid=2"
+t:0x05204180 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x055d4a80 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x055d4a80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x055d4a80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=16|pid=4100|tid=2"
+t:0x056c8cc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=16|pid=4100|tid=2"
+t:0x056c8cc0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x05a995c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x05a995c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x05a995c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=17|pid=4100|tid=2"
+t:0x05b8d800 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=17|pid=4100|tid=2"
+t:0x05b8d800 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x05f5e100 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x05f5e100 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x05f5e100 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=18|pid=4100|tid=2"
+t:0x06052340 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=18|pid=4100|tid=2"
+t:0x06052340 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x06422c40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x06422c40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x06422c40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=19|pid=4100|tid=2"
+t:0x06516e80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=19|pid=4100|tid=2"
+t:0x06516e80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x068e7780 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x068e7780 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x068e7780 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=20|pid=4100|tid=2"
+t:0x069db9c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=20|pid=4100|tid=2"
+t:0x069db9c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x06acfc00 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x06acfc00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x06acfc00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x06dac2c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x07270e00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x07270e00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x07270e00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x07270e00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=21|pid=4100|tid=2"
+t:0x07365040 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=21|pid=4100|tid=2"
+t:0x07365040 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x07365040 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x07365040 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x07365040 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=22|pid=4100|tid=2"
+t:0x07459280 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=22|pid=4100|tid=2"
+t:0x07459280 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x07735940 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x07735940 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x07735940 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=23|pid=4100|tid=2"
+t:0x07829b80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=23|pid=4100|tid=2"
+t:0x07829b80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x07bfa480 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x07bfa480 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x07bfa480 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=24|pid=4100|tid=2"
+t:0x07cee6c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=24|pid=4100|tid=2"
+t:0x07cee6c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x080befc0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x080befc0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x080befc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=25|pid=4100|tid=2"
+t:0x081b3200 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=25|pid=4100|tid=2"
+t:0x081b3200 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x08583b00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x08583b00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x08583b00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=26|pid=4100|tid=2"
+t:0x08677d40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=26|pid=4100|tid=2"
+t:0x08677d40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x08a48640 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x08a48640 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x08a48640 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=27|pid=4100|tid=2"
+t:0x08b3c880 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=27|pid=4100|tid=2"
+t:0x08b3c880 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x08f0d180 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x08f0d180 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x08f0d180 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=28|pid=4100|tid=2"
+t:0x090013c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=28|pid=4100|tid=2"
+t:0x090013c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x093d1cc0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x093d1cc0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x093d1cc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=29|pid=4100|tid=2"
+t:0x094c5f00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=29|pid=4100|tid=2"
+t:0x094c5f00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x09896800 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x09896800 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x09896800 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=30|pid=4100|tid=2"
+t:0x0998aa40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=30|pid=4100|tid=2"
+t:0x0998aa40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x09a7ec80 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x09a7ec80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x09a7ec80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x09d5b340 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0a21fe80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x0a21fe80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x0a21fe80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0a21fe80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=31|pid=4100|tid=2"
+t:0x0a3140c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=31|pid=4100|tid=2"
+t:0x0a3140c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0a3140c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0a3140c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0a3140c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=32|pid=4100|tid=2"
+t:0x0a408300 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=32|pid=4100|tid=2"
+t:0x0a408300 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0a6e49c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0a6e49c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0a6e49c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=33|pid=4100|tid=2"
+t:0x0a7d8c00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=33|pid=4100|tid=2"
+t:0x0a7d8c00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0aba9500 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0aba9500 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0aba9500 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=34|pid=4100|tid=2"
+t:0x0ac9d740 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=34|pid=4100|tid=2"
+t:0x0ac9d740 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0b06e040 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0b06e040 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0b06e040 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=35|pid=4100|tid=2"
+t:0x0b162280 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=35|pid=4100|tid=2"
+t:0x0b162280 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0b532b80 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0b532b80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0b532b80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=36|pid=4100|tid=2"
+t:0x0b626dc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=36|pid=4100|tid=2"
+t:0x0b626dc0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0b9f76c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0b9f76c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0b9f76c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=37|pid=4100|tid=2"
+t:0x0baeb900 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=37|pid=4100|tid=2"
+t:0x0baeb900 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0bebc200 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0bebc200 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0bebc200 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=38|pid=4100|tid=2"
+t:0x0bfb0440 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=38|pid=4100|tid=2"
+t:0x0bfb0440 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0c380d40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0c380d40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0c380d40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=39|pid=4100|tid=2"
+t:0x0c474f80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=39|pid=4100|tid=2"
+t:0x0c474f80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0c845880 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0c845880 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0c845880 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=40|pid=4100|tid=2"
+t:0x0c939ac0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=40|pid=4100|tid=2"
+t:0x0c939ac0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0ca2dd00 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x0ca2dd00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x0ca2dd00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0cd0a3c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0d1cef00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x0d1cef00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x0d1cef00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0d1cef00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=41|pid=4100|tid=2"
+t:0x0d2c3140 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=41|pid=4100|tid=2"
+t:0x0d2c3140 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0d2c3140 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0d2c3140 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0d2c3140 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=42|pid=4100|tid=2"
+t:0x0d3b7380 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=42|pid=4100|tid=2"
+t:0x0d3b7380 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0d693a40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0d693a40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0d693a40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=43|pid=4100|tid=2"
+t:0x0d787c80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=43|pid=4100|tid=2"
+t:0x0d787c80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0db58580 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0db58580 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0db58580 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=44|pid=4100|tid=2"
+t:0x0dc4c7c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=44|pid=4100|tid=2"
+t:0x0dc4c7c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0e01d0c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0e01d0c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0e01d0c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=45|pid=4100|tid=2"
+t:0x0e111300 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=45|pid=4100|tid=2"
+t:0x0e111300 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0e4e1c00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0e4e1c00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0e4e1c00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=46|pid=4100|tid=2"
+t:0x0e5d5e40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=46|pid=4100|tid=2"
+t:0x0e5d5e40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0e9a6740 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0e9a6740 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0e9a6740 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=47|pid=4100|tid=2"
+t:0x0ea9a980 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=47|pid=4100|tid=2"
+t:0x0ea9a980 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0ee6b280 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0ee6b280 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0ee6b280 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=48|pid=4100|tid=2"
+t:0x0ef5f4c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=48|pid=4100|tid=2"
+t:0x0ef5f4c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0f32fdc0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0f32fdc0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0f32fdc0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=49|pid=4100|tid=2"
+t:0x0f424000 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=49|pid=4100|tid=2"
+t:0x0f424000 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0f7f4900 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x0f7f4900 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x0f7f4900 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=50|pid=4100|tid=2"
+t:0x0f8e8b40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=50|pid=4100|tid=2"
+t:0x0f8e8b40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x0f9dcd80 CPU:00 THREAD  :THREADY      pid:4100 tid:3 priority:25 policy:1
+t:0x0f9dcd80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:25 policy:1
+t:0x0f9dcd80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0fcb9440 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x1017df80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x1017df80 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:25 policy:1
+t:0x1017df80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x1017df80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=51|pid=4100|tid=2"
+t:0x102721c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=51|pid=4100|tid=2"
+t:0x102721c0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x102721c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x102721c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x102721c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=52|pid=4100|tid=2"
+t:0x10366400 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=52|pid=4100|tid=2"
+t:0x10366400 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x10642ac0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x10642ac0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x10642ac0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=53|pid=4100|tid=2"
+t:0x10736d00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=53|pid=4100|tid=2"
+t:0x10736d00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x10b07600 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x10b07600 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x10b07600 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=54|pid=4100|tid=2"
+t:0x10bfb840 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=54|pid=4100|tid=2"
+t:0x10bfb840 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x10fcc140 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x10fcc140 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x10fcc140 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=55|pid=4100|tid=2"
+t:0x110c0380 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=55|pid=4100|tid=2"
+t:0x110c0380 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x11490c80 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x11490c80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x11490c80 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=56|pid=4100|tid=2"
+t:0x11584ec0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=56|pid=4100|tid=2"
+t:0x11584ec0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x119557c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x119557c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x119557c0 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=57|pid=4100|tid=2"
+t:0x11a49a00 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=57|pid=4100|tid=2"
+t:0x11a49a00 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x11e1a300 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x11e1a300 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x11e1a300 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=58|pid=4100|tid=2"
+t:0x11f0e540 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=58|pid=4100|tid=2"
+t:0x11f0e540 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1
+t:0x122dee40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:20 policy:1
+t:0x122dee40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:20 policy:1
+t:0x122dee40 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_start|name=control_loop|seq=59|pid=4100|tid=2"
+t:0x123d3080 CPU:00 USREVENT:EVENT:100, str:"KTD|cycle_end|name=control_loop|seq=59|pid=4100|tid=2"
+t:0x123d3080 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:20 policy:1

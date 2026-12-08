@@ -1,0 +1,132 @@
+TRACEPRINTER version 1.02
+ -- HEADER FILE INFORMATION -- 
+       TRACE_FILE_NAME:: priority_inversion_bug.kev
+  TRACE_CYCLES_PER_SEC:: 1000000000
+         TRACE_CPU_NUM:: 1
+         TRACE_SYSNAME:: QNX
+ -- KERNEL EVENTS -- 
+t:0x00000000 CPU:00 CONTROL :TIME msb:0x00000000 lsb(offset):0x00000000
+t:0x00000000 CPU:00 PROCESS :PROCCREATE_NAME
+                      ppid:1
+                       pid:4100
+                      name:priority_inversion
+t:0x00000000 CPU:00 USREVENT:EVENT:100, str:"KTD|scenario|name=priority_inversion|variant=bug|pid=4100|tid=1"
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:2
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=low_logger|prio=10|pid=4100|tid=2"
+t:0x000003e8 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:3
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=mid_compute|prio=20|pid=4100|tid=3"
+t:0x000003e8 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x000003e8 CPU:00 THREAD  :THCREATE      pid:4100 tid:4
+t:0x000003e8 CPU:00 USREVENT:EVENT:100, str:"KTD|thread|name=high_control|prio=30|pid=4100|tid=4"
+t:0x000003e8 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x00989680 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0098bd90 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=2"
+t:0x0098e4a0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=2"
+t:0x00a7d8c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x00a7d8c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x00a7ffd0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=4"
+t:0x00a826e0 CPU:00 THREAD  :THSEM        pid:4100 tid:4 priority:30 policy:1
+t:0x00a826e0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x00b71b00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x00b71b00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:20 policy:1
+t:0x00b74210 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0280de80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x02810590 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x02811918 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x02bde780 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=2"
+t:0x02bdfb08 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x02bdfb08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x02be0e90 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=4"
+t:0x02c11bd0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=4"
+t:0x02c142e0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x02c15668 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x02c22d40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1
+t:0x03938700 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0393ae10 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=2"
+t:0x0393d520 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=2"
+t:0x03a2c940 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x03a2c940 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x03a2f050 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=4"
+t:0x03a31760 CPU:00 THREAD  :THSEM        pid:4100 tid:4 priority:30 policy:1
+t:0x03a31760 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x03b20b80 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x03b20b80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:20 policy:1
+t:0x03b23290 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x057bcf00 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x057bf610 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x057c0998 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x05b8d800 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=2"
+t:0x05b8eb88 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x05b8eb88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x05b8ff10 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=4"
+t:0x05bc0c50 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=4"
+t:0x05bc3360 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x05bc46e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x05bd1dc0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1
+t:0x068e7780 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x068e9e90 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=2"
+t:0x068ec5a0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=2"
+t:0x069db9c0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x069db9c0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x069de0d0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=4"
+t:0x069e07e0 CPU:00 THREAD  :THSEM        pid:4100 tid:4 priority:30 policy:1
+t:0x069e07e0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x06acfc00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x06acfc00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:20 policy:1
+t:0x06ad2310 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0876bf80 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x0876e690 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x0876fa18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x08b3c880 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=2"
+t:0x08b3dc08 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x08b3dc08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x08b3ef90 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=4"
+t:0x08b6fcd0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=4"
+t:0x08b723e0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x08b73768 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x08b80e40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1
+t:0x09896800 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x09898f10 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=2"
+t:0x0989b620 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=2"
+t:0x0998aa40 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x0998aa40 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x0998d150 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=4"
+t:0x0998f860 CPU:00 THREAD  :THSEM        pid:4100 tid:4 priority:30 policy:1
+t:0x0998f860 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x09a7ec80 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x09a7ec80 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:20 policy:1
+t:0x09a81390 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0b71b000 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x0b71d710 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x0b71ea98 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0baeb900 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=2"
+t:0x0baecc88 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x0baecc88 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x0baee010 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=4"
+t:0x0bb1ed50 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=4"
+t:0x0bb21460 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x0bb227e8 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0bb2fec0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1
+t:0x0c845880 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0c847f90 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=2"
+t:0x0c84a6a0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=2"
+t:0x0c939ac0 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x0c939ac0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x0c93c1d0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_wait|res=A|pid=4100|tid=4"
+t:0x0c93e8e0 CPU:00 THREAD  :THSEM        pid:4100 tid:4 priority:30 policy:1
+t:0x0c93e8e0 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0ca2dd00 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x0ca2dd00 CPU:00 THREAD  :THRUNNING    pid:4100 tid:3 priority:20 policy:1
+t:0x0ca30410 CPU:00 USREVENT:EVENT:100, str:"KTD|work_begin|pid=4100|tid=3"
+t:0x0e6ca080 CPU:00 USREVENT:EVENT:100, str:"KTD|work_end|pid=4100|tid=3"
+t:0x0e6cc790 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:3 priority:20 policy:1
+t:0x0e6cdb18 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0ea9a980 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=2"
+t:0x0ea9bd08 CPU:00 THREAD  :THREADY      pid:4100 tid:2 priority:10 policy:1
+t:0x0ea9bd08 CPU:00 THREAD  :THRUNNING    pid:4100 tid:4 priority:30 policy:1
+t:0x0ea9d090 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_acquired|res=A|pid=4100|tid=4"
+t:0x0eacddd0 CPU:00 USREVENT:EVENT:100, str:"KTD|lock_released|res=A|pid=4100|tid=4"
+t:0x0ead04e0 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:4 priority:30 policy:1
+t:0x0ead1868 CPU:00 THREAD  :THRUNNING    pid:4100 tid:2 priority:10 policy:1
+t:0x0eadef40 CPU:00 THREAD  :THNANOSLEEP  pid:4100 tid:2 priority:10 policy:1

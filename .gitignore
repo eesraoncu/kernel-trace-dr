@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+bug_zoo/build/
+.venv/
