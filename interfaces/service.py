@@ -9,13 +9,15 @@ import json
 import shutil
 from pathlib import Path
 
-from capture import QnxTarget, capture_trace
+from capture import QnxTarget, capture_trace, ensure_qnx_env
 from detectors.runner import analyze_model
 from explainer import ask as _ask
 from explainer import default_client, explain_finding
 from parser import load_trace
 from state_model import build_model
 from verify import compare_docs, measure
+
+ensure_qnx_env()  # traceprinter works even when qnxsdp-env.sh was not sourced
 
 REPO = Path(__file__).resolve().parent.parent
 TRACES = REPO / "traces"
