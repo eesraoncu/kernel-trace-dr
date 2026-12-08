@@ -67,3 +67,26 @@ class ParserTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DwordMarkerTest(unittest.TestCase):
+    """Real QNX 8.0 trace line: USREVENT printed without STR, text only in d0..dN."""
+
+    LINE = ('t:0x4772aae0fd CPU:00 USREVENT        :EVENT:100         , d0:0x7c44544b d1:0x6c637963 '
+            'd2:0x6e655f65 d3:0x616e7c64 d4:0x633d656d d5:0x72746e6f d6:0x6c5f6c6f d7:0x7c706f6f '
+            'd8:0x3d716573 d9:0x69707c30 d10:0x30313d64 d11:0x38393238 d12:0x747c3136 d13:0x323d6469')
+
+    def test_decode_dwords(self):
+        from parser.markers import decode_dwords
+        self.assertEqual(decode_dwords(self.LINE),
+                         "KTD|cycle_end|name=control_loop|seq=0|pid=10829861|tid=2")
+
+    def test_marker_extracted_without_str(self):
+        from parser import extract_markers, parse_text
+        header = "TRACEPRINTER version 1.02\n -- KERNEL EVENTS -- \n"
+        trace = parse_text(header + self.LINE + "\n")
+        markers = extract_markers(trace)
+        self.assertEqual(len(markers), 1)
+        self.assertEqual(markers[0].kind, "cycle_end")
+        self.assertEqual(markers[0].attrs["seq"], "0")
+        self.assertEqual(markers[0].tid, 2)
