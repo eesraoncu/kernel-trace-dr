@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "kernel-trace-doctor": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["interfaces/mcp/server.py"],
+      "env": {}
+    }
+  }
+}
