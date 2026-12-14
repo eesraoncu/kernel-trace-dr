@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernel Trace Doctor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Kernel Trace Doctor</h1>
+      <span class="sub">QNX kernel traces, explained</span>
+    </div>
+    <div class="target" id="target" title="QNX target">
+      <span class="dot" aria-hidden="true"></span><span id="target-text">checking target…</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="tab active" data-tab="analyze" aria-selected="true">Analyze</button>
+    <button role="tab" class="tab" data-tab="compare" aria-selected="false">Before / after</button>
+  </nav>
+
+  <!-- ============================================================ analyze -->
+  <section id="tab-analyze" class="tab-panel">
+    <div class="toolbar">
+      <label>Trace
+        <select id="trace-select"></select>
+      </label>
+      <span class="sep" aria-hidden="true"></span>
+      <form id="capture-form" class="capture">
+        <label>Capture on QNX
+          <input id="capture-program" value="priority_inversion_bug" spellcheck="false" aria-label="program to run on the target">
+        </label>
+        <button type="submit" class="btn">Capture</button>
+      </form>
+      <span id="busy" class="busy" hidden></span>
+    </div>
+
+    <p id="summary" class="summary"></p>
+
+    <div class="grid">
+      <div class="main-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Timeline</h2>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div class="tl-controls">
+            <button class="btn ghost" id="zoom-all">Whole trace</button>
+            <span id="zoom-findings"></span>
+            <button class="btn ghost" id="toggle-table" aria-pressed="false">Table view</button>
+            <span class="hint">Scroll to zoom · drag to pan · double-click to reset</span>
+          </div>
+          <div class="timeline" id="timeline" tabindex="0" aria-label="Thread state timeline"></div>
+          <div id="tl-table" class="tl-table" hidden></div>
+        </div>
+
+        <div class="card">
+          <h2>Ask about this trace</h2>
+          <form id="ask-form" class="ask">
+            <input id="ask-input" placeholder="Why does my control loop jitter?" autocomplete="off">
+            <button type="submit" class="btn primary">Ask</button>
+          </form>
+          <div id="answer" class="answer"></div>
+        </div>
+      </div>
+
+      <aside class="side-col">
+        <div class="card">
+          <h2>Findings</h2>
+          <div id="findings"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================ compare -->
+  <section id="tab-compare" class="tab-panel" hidden>
+    <div class="toolbar">
+      <label>Before (bug)<select id="before-select"></select></label>
+      <label>After (fix)<select id="after-select"></select></label>
+      <button class="btn primary" id="compare-btn">Compare</button>
+    </div>
+    <div id="compare-result"></div>
+    <div class="card" id="compare-timelines" hidden>
+      <div class="card-head"><h2>Same threads, before and after</h2><div class="legend" id="legend2"></div></div>
+      <h3 id="tl-before-title" class="tl-title"></h3>
+      <div class="timeline small" id="tl-before"></div>
+      <h3 id="tl-after-title" class="tl-title"></h3>
+      <div class="timeline small" id="tl-after"></div>
+    </div>
+  </section>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <footer class="foot">Analysis runs locally. Explanations come from a local model (Ollama); every claim cites trace events.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
